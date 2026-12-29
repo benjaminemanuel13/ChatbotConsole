@@ -7,7 +7,9 @@ var endpoint = Environment.GetEnvironmentVariable("AZUREOPENAIENDPOINT");
 var apiKey = Environment.GetEnvironmentVariable("AZUREOPENAIKEY");
 var deployment = Environment.GetEnvironmentVariable("AZUREOPENAIDEPLOYMENT");
 var client = new AzureOpenAIClient(new Uri(endpoint!), new Azure.AzureKeyCredential(apiKey!));
-var chatClient = client.GetChatClient(deployment!).AsIChatClient();
+#pragma warning disable OPENAI001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
+var chatClient = client.GetResponsesClient().AsIChatClient(deployment);
+#pragma warning restore OPENAI001 // Type is for evaluation purposes only and is subject to change or removal in future updates. Suppress this diagnostic to proceed.
 
 var connectionString = Environment.GetEnvironmentVariable("SMILE")
     ?? throw new InvalidOperationException("Set SMILE first.");
